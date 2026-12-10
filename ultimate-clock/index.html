@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Clock — App &amp; Legal Overview | Zyndro Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #070b14;
+            --bg-surface: #0f1624;
+            --bg-card: rgba(17, 24, 39, 0.75);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #3b82f6;
+            --accent-indigo: #6366f1;
+            --border-subtle: rgba(148, 163, 184, 0.14);
+            --max-width: 1040px;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-base); color: var(--text-primary); margin: 0; line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .bg-ambient {
+            position: fixed; inset: 0; z-index: -1; pointer-events: none;
+            background: radial-gradient(ellipse 75% 45% at 50% -10%, rgba(59, 130, 246, 0.18), transparent 70%);
+        }
+        .navbar {
+            position: sticky; top: 0; z-index: 40; backdrop-filter: blur(14px);
+            background: rgba(7, 11, 20, 0.8); border-bottom: 1px solid var(--border-subtle);
+        }
+        .nav-inner {
+            max-width: var(--max-width); margin: 0 auto; padding: 0.9rem 1.5rem;
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+        }
+        .back-link:hover { color: var(--text-primary); }
+        .nav-actions { display: flex; gap: 1rem; }
+        .nav-actions a { color: var(--text-secondary); text-decoration: none; font-size: 0.88rem; font-weight: 500; }
+        .nav-actions a:hover { color: #93c5fd; }
+        .container { max-width: var(--max-width); margin: 0 auto; padding: 3.5rem 1.5rem 4.5rem; }
+        .badge {
+            display: inline-block; padding: 0.32rem 0.85rem; border-radius: 999px;
+            background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #93c5fd; font-size: 0.78rem; font-weight: 600; margin-bottom: 1.1rem;
+        }
+        h1 {
+            margin: 0; font-size: clamp(2.1rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #ffffff, #cbd5e1);
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .lead { color: var(--text-secondary); font-size: 1.08rem; max-width: 680px; margin: 1rem 0 2rem; }
+        .cta-row { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+        .btn-primary, .btn-secondary {
+            display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.78rem 1.4rem;
+            border-radius: 10px; font-weight: 600; font-size: 0.92rem; text-decoration: none; transition: all 0.2s ease;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+            color: #fff; box-shadow: 0 8px 24px rgba(59, 130, 246, 0.28);
+        }
+        .btn-primary:hover { transform: translateY(-2px); }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-subtle); color: var(--text-primary);
+        }
+        .btn-secondary:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(148, 163, 184, 0.35); }
+        .section-title { font-size: 1.4rem; font-weight: 700; margin: 0 0 1.25rem; letter-spacing: -0.02em; }
+        .features-grid {
+            display: grid; gap: 1.15rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            margin-bottom: 3.5rem;
+        }
+        .feature-card {
+            background: var(--bg-card); border: 1px solid var(--border-subtle);
+            border-radius: 14px; padding: 1.4rem;
+        }
+        .feature-card h3 { margin: 0 0 0.45rem; font-size: 1.02rem; font-weight: 600; color: #f8fafc; }
+        .feature-card p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
+        .legal-box {
+            background: var(--bg-surface); border: 1px solid var(--border-subtle);
+            border-radius: 16px; padding: 1.75rem;
+            display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+        }
+        .legal-box h2 { margin: 0 0 0.35rem; font-size: 1.2rem; }
+        .legal-box p { margin: 0; color: var(--text-secondary); font-size: 0.92rem; }
+        .legal-box a { color: #60a5fa; text-decoration: none; font-weight: 600; }
+        .legal-box a:hover { text-decoration: underline; }
+        footer {
+            border-top: 1px solid var(--border-subtle); text-align: center;
+            padding: 1.75rem; color: var(--text-muted); font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-ambient"></div>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="../index.html" class="back-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                All Zyndro Tech Apps
+            </a>
+            <div class="nav-actions">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-of-service.html">Terms of Service</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <span class="badge">Alarm &amp; Challenges &bull; Utilities</span>
+        <h1>Ultimate Clock</h1>
+        <p class="lead">A smart alarm clock app with multiple dismiss challenges—math puzzles, shake detection, and QR/photo verification—processed locally without collecting personal data.</p>
+
+        <div class="cta-row">
+            <a href="privacy-policy.html" class="btn-primary">Read Privacy Policy</a>
+            <a href="terms-of-service.html" class="btn-secondary">Terms of Service</a>
+        </div>
+
+        <h2 class="section-title">Key Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Brain &amp; Puzzle Challenges</h3>
+                <p>Dismiss alarms by solving math problems, typing prompts, or memory puzzles to wake up sharp.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Shake &amp; Movement Tasks</h3>
+                <p>Use on-device motion sensors to require physical movement or shaking before an alarm turns off.</p>
+            </div>
+            <div class="feature-card">
+                <h3>QR / Barcode &amp; Photo Tasks</h3>
+                <p>Scan a barcode/QR code or match a photo locally on your device—no camera images are ever uploaded.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Reliable Exact Alarms</h3>
+                <p>Built with exact alarm, notification, and vibration support, with zero personal data collection.</p>
+            </div>
+        </div>
+
+        <div class="legal-box">
+            <div>
+                <h2>Questions or Feedback?</h2>
+                <p>Reach out to the Zyndro Tech legal and support team at <a href="mailto:zyndrotech@gmail.com">zyndrotech@gmail.com</a>.</p>
+            </div>
+            <div class="nav-actions">
+                <a href="privacy-policy.html">Privacy Policy &rarr;</a>
+                <a href="terms-of-service.html">Terms &rarr;</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>&copy; <span id="year"></span> Zyndro Tech. All rights reserved.</footer>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
