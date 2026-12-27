@@ -16,7 +16,7 @@
   <p>Neer is an offline-first daily hydration tracking application with local, routine-aware reminder notifications.</p>
 
   <br><strong>Information Collection and Use</strong>
-  <p>The Service Provider does <strong>not</strong> require an account, does <strong>not</strong> display advertisements, does <strong>not</strong> use analytics or tracking SDKs, and does <strong>not</strong> collect, transmit, or store your personal information or hydration records on external servers.</p>
+  <p>The Service Provider does <strong>not</strong> require an account, does <strong>not</strong> offer cloud sync, and does <strong>not</strong> collect, transmit, or store your personal information or hydration records on external servers.</p>
   <ul>
     <li><strong>Local Storage Only:</strong> All data you enter—including your display name, optional country, preferred units, activity level, daily routine, hydration goals, drink logs, custom drinks and bottles, reminder schedules, streaks, achievements, and preferences—is stored 100% locally on your device.</li>
     <li><strong>Local Notifications:</strong> Hydration reminders and daily summary notifications are scheduled and triggered locally on your device without sending your data to any external server.</li>
@@ -28,10 +28,18 @@
     <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used to deliver local hydration reminders and daily summary notifications you enable.</li>
     <li><strong>Boot Completed (<code>RECEIVE_BOOT_COMPLETED</code>):</strong> Used to reschedule your local hydration reminders after your device restarts or the Application updates.</li>
     <li><strong>Exact Alarms (<code>SCHEDULE_EXACT_ALARM</code>):</strong> Optionally used on Android to deliver hydration reminders at your chosen times. If not granted, the Application automatically falls back to inexact scheduling.</li>
+    <li><strong>Internet Access (<code>INTERNET</code>):</strong> Used to load advertisements via Google AdMob.</li>
   </ul>
 
-  <br><strong>Third-Party Services &amp; Advertising</strong>
-  <p>The Application does not integrate third-party advertising networks, behavioral analytics, or cloud data collection services. If future versions introduce optional cloud sync, online social features, or Health Connect integration, this Privacy Policy will be updated before those features are enabled.</p>
+  <br><strong>Third-Party Services &amp; Advertising (Google AdMob)</strong>
+  <p>The Application displays banner advertisements served by <strong>Google AdMob</strong>. While the Service Provider does not collect your hydration data or personal records, Google AdMob may automatically collect device identifiers (such as Advertising ID), IP address, and ad interaction data in accordance with Google's privacy policies:</p>
+  <ul>
+    <li><a href="https://www.google.com/policies/privacy/" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+    <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google AdMob &amp; Partner Sites</a></li>
+  </ul>
+
+  <br><strong>Cookies and Tracking Technologies</strong>
+  <p>Google AdMob may use device identifiers and similar technologies to serve and measure ads. Where required by applicable law, consent will be obtained before serving personalized ads. You can manage ad personalization in your device's system advertising settings.</p>
 
   <br><strong>Data Retention &amp; Deletion</strong>
   <p>Because all records are stored solely on your device, you have full control over your data at all times. You can edit or delete individual drink logs, use the in-app reset option (<em>Clear Everything</em> / <em>Delete Everything</em>) to erase all records, clear app storage in Android settings, or uninstall the Application to permanently remove all local data.</p>
