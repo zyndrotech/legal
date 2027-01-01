@@ -94,9 +94,8 @@
         <h2>1. Information We Do Not Collect</h2>
         <ul>
             <li>No account registration, sign-in, or personal profile is required.</li>
-            <li>Audio recordings and transcripts are <strong>never uploaded</strong> to Zyndro Tech or any cloud server for transcription.</li>
-            <li>We do not sell, rent, or share personal data with third parties or advertisers.</li>
-            <li>We do not include third-party advertising SDKs or behavioural tracking SDKs.</li>
+            <li>Audio recordings and transcripts are <strong>never uploaded</strong> to Zyndro Tech, Google AdMob, or any cloud server for transcription.</li>
+            <li>Zyndro Tech does not sell, rent, or share your audio or transcript content with third parties.</li>
             <li>Transcript text and audio metadata are not logged for analytics or profiling.</li>
         </ul>
 
@@ -105,7 +104,7 @@
             <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Used only when you actively press Record inside Voxora.</li>
             <li><strong>Foreground Service (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MICROPHONE</code>):</strong> Keeps an active, user-initiated recording running reliably if the screen locks or you switch apps.</li>
             <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Displays the ongoing recording notification while recording is active.</li>
-            <li><strong>Internet (<code>INTERNET</code>):</strong> Used strictly when you tap <em>Download</em> in the Languages screen to fetch TinyASR speech recognition models (<code>.tzf</code> / <code>.tzf.gz</code>) and the Silero VAD helper (<code>silero_vad.onnx.gz</code>) directly from Hugging Face. Transcription itself works completely offline once models are downloaded.</li>
+            <li><strong>Internet (<code>INTERNET</code>):</strong> Used when you tap <em>Download</em> in the Languages screen to fetch TinyASR speech recognition models (<code>.tzf</code> / <code>.tzf.gz</code>) and the Silero VAD helper (<code>silero_vad.onnx.gz</code>) directly from Hugging Face, and to load Google AdMob banner ads. Transcription itself works completely offline once models are downloaded.</li>
             <li><strong>User-Selected Files &amp; Share Intents:</strong> Accessed only via Android's system file picker or share sheet (<code>ACTION_SEND</code>) when you choose to import or share an audio or video file.</li>
         </ul>
 
@@ -117,8 +116,11 @@
             <li>Uninstalling Voxora removes all app-private data from your device.</li>
         </ul>
 
-        <h2>4. Third-Party Downloads</h2>
-        <p>When you choose to download a language model, your device connects directly to <a href="https://huggingface.co" target="_blank" rel="noopener noreferrer">Hugging Face</a> to retrieve the requested model file. Standard HTTPS request metadata (such as IP address) is handled by Hugging Face under its own privacy policy. No audio or transcript data is sent in those requests.</p>
+        <h2>4. Third-Party Services (Model Downloads &amp; Advertising)</h2>
+        <ul>
+            <li><strong>Hugging Face (Language Model Downloads):</strong> When you choose to download a language model, your device connects directly to <a href="https://huggingface.co" target="_blank" rel="noopener noreferrer">Hugging Face</a> to retrieve the requested model file. Standard HTTPS request metadata (such as IP address) is handled by Hugging Face under its own privacy policy. No audio or transcript data is sent.</li>
+            <li><strong>Google AdMob (Banner Ads):</strong> Voxora displays banner ads via the Google Mobile Ads SDK. Google AdMob may collect and process device identifiers (such as Advertising ID), approximate location derived from IP address, and ad interaction or diagnostic data to serve and measure ads in accordance with the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising Technologies</a>. Your audio recordings and transcripts are never accessed by or shared with AdMob.</li>
+        </ul>
 
         <h2>5. Children's Privacy</h2>
         <p>Voxora does not knowingly collect personal information from children. Because the app operates locally without user accounts or cloud uploads, no personal data is transmitted to Zyndro Tech.</p>
