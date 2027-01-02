@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artoza — App &amp; Legal Overview | Zyndro Tech</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #070b14;
+            --bg-surface: #0f1624;
+            --bg-card: rgba(17, 24, 39, 0.75);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-primary: #c85a32;
+            --accent-light: #e5835e;
+            --border-subtle: rgba(148, 163, 184, 0.14);
+            --max-width: 1040px;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-base);
+            color: var(--text-primary);
+            margin: 0;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        .bg-ambient {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: radial-gradient(ellipse 75% 45% at 50% -10%, rgba(200, 90, 50, 0.24), transparent 70%);
+        }
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            backdrop-filter: blur(14px);
+            background: rgba(7, 11, 20, 0.8);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .back-link:hover { color: var(--text-primary); }
+        .nav-actions { display: flex; gap: 1.2rem; }
+        .nav-actions a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+        .nav-actions a:hover { color: var(--accent-light); }
+        .container { max-width: var(--max-width); margin: 0 auto; padding: 3.5rem 1.5rem 4.5rem; }
+        .badge {
+            display: inline-block;
+            padding: 0.32rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(229, 131, 94, 0.12);
+            border: 1px solid rgba(229, 131, 94, 0.32);
+            color: var(--accent-light);
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 1.1rem;
+        }
+        h1 {
+            margin: 0;
+            font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+        }
+        .tagline {
+            color: var(--accent-light);
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin: 0.4rem 0 0;
+        }
+        .lead {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 680px;
+            margin: 1rem 0 2rem;
+        }
+        .cta-row { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-bottom: 3rem; }
+        .btn-primary, .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.78rem 1.4rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: var(--accent-primary);
+            color: #ffffff;
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+        }
+        .section-title { font-size: 1.35rem; font-weight: 700; margin: 0 0 1.25rem; }
+        .features-grid {
+            display: grid;
+            gap: 1.15rem;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            margin-bottom: 3rem;
+        }
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            padding: 1.4rem;
+        }
+        .feature-card h3 { margin: 0 0 0.45rem; font-size: 1.02rem; font-weight: 600; }
+        .feature-card p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
+        .legal-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .legal-box h2 { margin: 0 0 0.35rem; font-size: 1.2rem; }
+        .legal-box p { margin: 0; color: var(--text-secondary); font-size: 0.92rem; }
+        .legal-box a { color: var(--accent-light); text-decoration: none; font-weight: 600; }
+        .legal-box a:hover { text-decoration: underline; }
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            text-align: center;
+            padding: 1.75rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-ambient"></div>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="../index.html" class="back-link">
+                &larr; All Zyndro Tech Apps
+            </a>
+            <div class="nav-actions">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-of-service.html">Terms of Service</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <span class="badge">Android Art &amp; Design App &bull; com.zyndrotech.artoza</span>
+        <h1>Artoza</h1>
+        <p class="tagline">Imagine. Trace. Draw. Create.</p>
+        <p class="lead">An offline-first AR drawing and creative learning application built with Flutter and Google ARCore. Anchor references onto physical paper, trace with precision guides, follow structured tutorials, and sketch on a multi-layer digital canvas.</p>
+
+        <div class="cta-row">
+            <a href="privacy-policy.html" class="btn-primary">Read Privacy Policy</a>
+            <a href="terms-of-service.html" class="btn-secondary">Terms of Service</a>
+        </div>
+
+        <h2 class="section-title">Key Principles</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>Offline-First Drawing Studio</h3>
+                <p>Core AR tracing, 15 preloaded drawing categories, step-by-step tutorials, and the digital canvas work without internet or an account.</p>
+            </div>
+            <div class="feature-card">
+                <h3>ARCore &amp; Camera Fallback</h3>
+                <p>Uses Google ARCore surface tracking on supported Android devices and seamlessly provides a camera-overlay fallback on unsupported devices.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Private Local Gallery</h3>
+                <p>Camera frames, imported reference photos, saved sketches, and learning progress remain strictly on your device.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Accessible &amp; Creative</h3>
+                <p>Includes light and dark themes, adjustable grids and guides, offline voice prompts, and PNG/JPEG local exports.</p>
+            </div>
+        </div>
+
+        <div class="legal-box">
+            <div>
+                <h2>Questions or Support?</h2>
+                <p>Contact Zyndro Tech regarding privacy, terms, or technical support for Artoza.</p>
+            </div>
+            <a href="mailto:zyndrotech@gmail.com">zyndrotech@gmail.com</a>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2027 Zyndro Tech. Artoza &mdash; Offline-First AR Drawing &amp; Learning Studio.
+    </footer>
+</body>
+</html>
